@@ -1,7 +1,7 @@
 @baseUrl = http://localhost:3000
 
 ### Get all movies based on a query and sorting(expected: 200)
-GET {{baseUrl}}/movies?genre=Sci-Fi&minYear=1990&sort=year
+GET {{baseUrl}}/movies?director=Christopher Nolan&year=2011&sortBy=year
 
 ### Get all movies (expected: 200)
 GET {{baseUrl}}/movies
@@ -12,6 +12,12 @@ GET {{baseUrl}}/movies/1
 ### Movie that doesn't exist (expected: 404)
 GET {{baseUrl}}/movies/999
 
+### Invalid Year (expected: 400)
+GET {{baseUrl}}/movies?year=abc
+
+### Invalid sortBy (expected: 400)
+GET {{baseUrl}}/movies?sortBy=banana
+
 ### Create a new movie (expected: 201)
 POST {{baseUrl}}/movies
 Content-Type: application/json
@@ -19,8 +25,7 @@ Content-Type: application/json
 {
   "title": "Blade Runner",
   "director": "Ridley Scott",
-  "year": 1982,
-  "genre": "Cyberpunk"
+  "year": 1982
 }
 
 ### Invalid movie (expected: 400)
@@ -31,11 +36,6 @@ Content-Type: application/json
   "title": "Blade Runner"
 }
 
-### Invalid minYear (expected: 400)
-GET {{baseUrl}}/movies?minYear=abc
-
-### Invalid sort (expected: 400)
-GET {{baseUrl}}/movies?sort=banana
 
 ### Replace a movie with PUT - all fields replaced (expected: 200)
 PUT {{baseUrl}}/movies/1
@@ -44,8 +44,7 @@ Content-Type: application/json
 {
   "title": "Inception (Remastered)",
   "director": "Christopher Nolan",
-  "year": 2011,
-  "genre": "Action"
+  "year": 2011
 }
 
 ### PUT with a missing property (expected: 400)
@@ -64,16 +63,15 @@ Content-Type: application/json
 {
   "title": "Ghost",
   "director": "Jerry Zucker",
-  "year": 1990,
-  "genre": "Romance"
+  "year": 1990
 }
 
-### Partially update a movie - only genre changes (expected: 200)
+### Partially update a movie - only year changes (expected: 200)
 PATCH {{baseUrl}}/movies/2
 Content-Type: application/json
 
 {
-  "genre": "Action"
+  "year": 2000
 }
 
 ### PATCH with invalid data (expected: 400)
@@ -85,10 +83,10 @@ Content-Type: application/json
 }
 
 ### Delete a movie (expected: 204, empty body)
-DELETE {{baseUrl}}/movies/4
+DELETE {{baseUrl}}/movies/2
 
 ### Delete the same movie again (expected: 404)
-DELETE {{baseUrl}}/movies/4
+DELETE {{baseUrl}}/movies/2
 
 ### Delete a non existing movie (expected: 404)
 
@@ -97,6 +95,18 @@ DELETE {{baseUrl}}/movies/999
 ### Testing Route that doesn't exist
 
 GET {{baseUrl}}/does-not-exist
+
+### Invalid ID (expected: 400)
+
+GET {{baseUrl}}/movies/abc
+
+### PATCH with no valid fields (expected: 400)
+PATCH {{baseUrl}}/movies/2
+Content-Type: application/json
+
+{
+  "genre": "Action"
+}
 
 ### Health
 
